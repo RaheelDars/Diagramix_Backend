@@ -51,7 +51,10 @@ if (hasPlaceholder) {
   });
 } else {
   mongoose
-    .connect(mongoUri)
+    .connect(mongoUri, {
+      serverSelectionTimeoutMS: 30000,
+      socketTimeoutMS: 45000,
+    })
     .then(() => {
       console.log("Successfully connected to MongoDB Cluster.");
       app.listen(PORT, () => {
